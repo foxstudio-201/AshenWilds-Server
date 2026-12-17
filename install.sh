@@ -62,11 +62,13 @@ def fetch(url,limit):
         data=r.read(limit+1)
         if len(data)>limit: raise ValueError("Oversized file")
         return data
-base="https://raw.githubusercontent.com/"+repo+"/main/"
-manifest=json.loads(fetch(base+"server-manifest.json",1048576))
-rev=manifest["version"]
-if not re.fullmatch("[a-f0-9]{40}",rev): raise ValueError("Invalid commit")
+advertisement=fetch("https://github.com/"+repo+".git/info/refs?service=git-upload-pack",4194304).decode("ascii","ignore")
+needle=" refs/heads/main"
+end=advertisement.find(needle)
+rev=advertisement[end-40:end] if end>=40 else ""
+if not re.fullmatch("[a-f0-9]{40}",rev): raise ValueError("Invalid distribution commit")
 base="https://raw.githubusercontent.com/"+repo+"/"+rev+"/"
+manifest=json.loads(fetch(base+"server-manifest.json",1048576))
 name="linux/ashenwilds-web-panel"
 app,=[f for f in manifest["launchers"] if f["source"]==name and f["path"]==name]
 data=fetch(base+name,104857600)

@@ -34,7 +34,7 @@ Trong game Windows, nhập tên miền game, ví dụ `play.example.org`. Máy c
 
 Trong Settings, **Update this app automatically** điều khiển việc cập nhật Launcher hoặc Web Panel. Ứng dụng kiểm tra khi mở và mỗi 10 phút. Trên Windows, nếu đang chạy, phiên bản mới có hiệu lực khi mở lại. Dịch vụ Linux chờ hết người chơi rồi lưu thế giới và khởi động lại khi cập nhật ứng dụng. **Update before starting** kiểm tra tệp game khi Start hoặc Restart. Cả hai tùy chọn mặc định bật.
 
-Kho này chỉ chứa bản phân phối. Bạn có thể xem dung lượng và SHA-256 trong [server-manifest.json](server-manifest.json).
+Kho này chỉ chứa bản phân phối. Tệp tài nguyên được lưu ở nhánh `resources` và trình cập nhật tự lấy đúng nhánh đó. Bạn có thể xem dung lượng và SHA-256 trong [server-manifest.json](server-manifest.json).
 
 ## Quản lý máy chủ
 

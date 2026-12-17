@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "version": "5bfff0dfdc51bced41b5be6fc95d4ad30799e9fb",
+  "version": "80467d3310bc0a044127aaff97ca5f4086d77037",
+  "resource_branch": "resources",
   "windows": [
     {
       "source": "windows/AshenWildsServer.exe",
       "path": "AshenWildsServer.exe",
       "size": 4556288,
-      "sha256": "27e6a60887a5bde849810119727ae091606e7091ad27b332eb7fd6726859e014"
+      "sha256": "7db0a6b899b9f51fe9c9b1338043735ac14264daa91c6d7d820fe72bc5e16e5a"
     },
     {
       "source": "assets/worldgen/streams/win64/ashenstreams.dll",
@@ -20,7 +21,7 @@
       "source": "linux/AshenWildsServer",
       "path": "AshenWildsServer",
       "size": 6257936,
-      "sha256": "a9eb236740af47cdee11642392182a33fef1068517a14998ba1930d5153462fc"
+      "sha256": "522a1c4c0580df66c565d7c5aa51306fd2f5737fa1bfbdd9bdb14dc994b1d3f5"
     },
     {
       "source": "assets/worldgen/streams/libashenstreams.so",
@@ -113,14 +114,14 @@
     {
       "source": "windows/ashenwilds-server-launcher.exe",
       "path": "windows/ashenwilds-server-launcher.exe",
-      "size": 8154112,
-      "sha256": "a94a38fd17ca1185c12a27f2b2741f9877d46da9b8c17b3dc69bf77ed7e63db1"
+      "size": 8181248,
+      "sha256": "72b5f476941a5420ae4bf650eb80132e61e7a4b07d45aa44a865f016553d396c"
     },
     {
       "source": "linux/ashenwilds-web-panel",
       "path": "linux/ashenwilds-web-panel",
-      "size": 10542816,
-      "sha256": "42a7361a60bd9c040a2edf971436e4dac4f34c6e9169a8ab9cc7079c3c284735"
+      "size": 10584816,
+      "sha256": "f6c49585fc218ae143f7baee26d751fcd5dcd159cc4b2ba7f346079acda960de"
     },
     {
       "source": "ui-LICENSE.txt",
