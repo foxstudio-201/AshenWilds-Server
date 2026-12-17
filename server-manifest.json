@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "fa83087664d13444fa325ed7db7e2ed60248c235",
+  "version": "0ff8c4b4bd831663a6b1123be1c9265747418cc9",
   "windows": [
     {
       "source": "windows/AshenWildsServer.exe",
@@ -113,8 +113,8 @@
     {
       "source": "windows/ashenwilds-server-launcher.exe",
       "path": "windows/ashenwilds-server-launcher.exe",
-      "size": 7089664,
-      "sha256": "4ebc42142b52d19d7b93cd84ce85780241b92b21796aabaa5c6908da347208da"
+      "size": 7326208,
+      "sha256": "b95d31471bebe43435eb58289363353aa6af5c96bda5a2908c4751171d890b78"
     },
     {
       "source": "linux/ashenwilds-web-panel",
