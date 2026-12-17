@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "cd38399af49b42202c36758988317627ae9da54f",
+  "version": "5bfff0dfdc51bced41b5be6fc95d4ad30799e9fb",
   "windows": [
     {
       "source": "windows/AshenWildsServer.exe",
