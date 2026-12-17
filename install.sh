@@ -1,11 +1,40 @@
 set -euo pipefail
-game=${1:?Provide the game domain}
-panel=${2:?Provide the panel domain}
-[[ $EUID == 0 && $(uname -m) == x86_64 && -d /run/systemd/system ]] || { echo 'Use root on Ubuntu 24.04 x64 with systemd.'; exit 1; }
+check_only=0
+if [[ ${1:-} == --check ]]; then check_only=1; shift; fi
+game=${1:-}
+panel=${2:-}
+ip=${3:-}
+if [[ -z $game || -z $panel ]]; then
+    if [[ -z $game ]]; then read -r -p 'Game domain (play.example.org): ' game </dev/tty; fi
+    if [[ -z $panel ]]; then read -r -p 'Panel domain (panel.example.org): ' panel </dev/tty; fi
+    if [[ -z $ip ]]; then read -r -p 'VPS IPv4 or IPv6 for DNS records (optional): ' ip </dev/tty; fi
+fi
+game=${game,,}
+panel=${panel,,}
 for domain in "$game" "$panel"; do
-    [[ $domain =~ ^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$ ]] || exit 1
+    [[ ${#domain} -le 253 && $domain =~ ^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$ ]] || { echo 'Enter a valid domain without a port or protocol.'; exit 1; }
 done
-[[ $game != "$panel" ]] || exit 1
+[[ $game != "$panel" ]] || { echo 'Use two different domains.'; exit 1; }
+if [[ -n $ip ]]; then
+    ip=$(python3 - "$ip" <<'PY'
+import ipaddress,sys
+ip=ipaddress.ip_address(sys.argv[1])
+if ip.is_loopback or ip.is_unspecified or ip.is_multicast or "%" in sys.argv[1]:
+    raise SystemExit("Enter a routable VPS address.")
+print(ip)
+PY
+)
+    record=A
+    if [[ $ip == *:* ]]; then record=AAAA; fi
+    printf 'Point both %s records at %s in your DNS provider.\n' "$record" "$ip"
+fi
+printf 'Game  %s\nPanel https://%s\n' "$game" "$panel"
+if (( check_only )); then exit 0; fi
+[[ $EUID == 0 && $(uname -m) == x86_64 && -d /run/systemd/system ]] || { echo 'Use root on Ubuntu 24.04 x64 with systemd.'; exit 1; }
+if systemctl is-active --quiet ashenwilds; then
+    echo 'Stop the game from the panel, then run sudo systemctl stop ashenwilds before changing domains.'
+    exit 1
+fi
 export DEBIAN_FRONTEND=noninteractive
 if ! command -v nginx >/dev/null || ! command -v certbot >/dev/null || ! command -v python3 >/dev/null; then
     apt-get update -qq
@@ -14,8 +43,17 @@ fi
 state=/var/lib/ashenwilds
 app=$state/bin/ashenwilds-web-panel
 site=/etc/nginx/sites-available/ashenwild
-tmp=$(mktemp -d)
-trap 'rm -f "$tmp/panel" "$tmp/site"; rmdir "$tmp"' EXIT
+tmp=$(mktemp -d /etc/nginx/ashenwild.XXXXXXXX)
+challenge=/etc/nginx/sites-enabled/ashenwild-install-acme
+cleanup(){
+    if [[ -L "$challenge" && $(readlink "$challenge") == "$tmp/acme" ]]; then
+        unlink "$challenge"
+        systemctl reload nginx || true
+    fi
+    rm -f "$tmp/panel" "$tmp/site" "$tmp/acme"
+    rmdir "$tmp"
+}
+trap cleanup EXIT
 if [[ ! -x "$app" ]]; then
     python3 - "$tmp/panel" <<'PY'
 import sys, hashlib, json, urllib.request, re
@@ -54,31 +92,41 @@ if [[ ! -e "$state/panel-data/launcher.json" ]]; then
 END
 fi
 install -d /var/www/ashen/.well-known/acme-challenge
-if [[ ! -f /etc/letsencrypt/live/ashenwild/fullchain.pem ]]; then
-    cat >"$site" <<END
+pending=()
+for host in "$game" "$panel"; do
+    if [[ ! -f /etc/nginx/sites-enabled/ashenwild ]] || ! grep -F 'server_name ' /etc/nginx/sites-enabled/ashenwild | tr '; ' '\n' | grep -Fx "$host" >/dev/null; then
+        pending+=("$host")
+    fi
+done
+if (( ${#pending[@]} )); then
+    cat >"$tmp/acme" <<END
 server {
     listen 80;
-    server_name $game $panel;
+    listen [::]:80;
+    server_name ${pending[*]};
     location ^~ /.well-known/acme-challenge/ { root /var/www/ashen; }
     location / { return 404; }
 }
 END
-    ln -sfn "$site" /etc/nginx/sites-enabled/ashenwild
+    ln -s "$tmp/acme" "$challenge"
     nginx -t
     systemctl enable --now nginx
     systemctl reload nginx
 fi
-certbot certonly --webroot -w /var/www/ashen --cert-name ashenwild --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring -d "$game" -d "$panel" --deploy-hook 'systemctl reload nginx'
+certbot certonly --webroot -w /var/www/ashen --cert-name ashenwild --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring --renew-with-new-domains -d "$game" -d "$panel" --deploy-hook 'systemctl reload nginx'
+if (( ${#pending[@]} )); then unlink "$challenge"; fi
 cat >"$tmp/site" <<'END'
 limit_req_zone $binary_remote_addr zone=awlogin:1m rate=12r/s;
 server {
     listen 80;
+    listen [::]:80;
     server_name GAME_HOST PANEL_HOST;
     location ^~ /.well-known/acme-challenge/ { root /var/www/ashen; }
     location / { return 301 https://$host$request_uri; }
 }
 server {
     listen 443 ssl;
+    listen [::]:443 ssl;
     server_name GAME_HOST PANEL_HOST;
     ssl_certificate /etc/letsencrypt/live/ashenwild/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/ashenwild/privkey.pem;
@@ -136,6 +184,8 @@ Group=ashenwilds
 WorkingDirectory=$state
 EnvironmentFile=/etc/ashenwilds/auth
 Environment=ASHEN_GAME_DOMAIN=$game
+Environment=ASHEN_PANEL_DOMAIN=$panel
+Environment=ASHEN_PUBLIC_IP=$ip
 Environment=ASHEN_MANAGED_VPS=1
 ExecStart=$app --data-dir $state/panel-data --bind 127.0.0.1 --port 8787 --game-ws 8788 --autostart
 Restart=on-failure
@@ -158,5 +208,21 @@ CapabilityBoundingSet=
 WantedBy=multi-user.target
 END
 systemctl daemon-reload
+install -d /usr/local/sbin
+cat > /usr/local/sbin/ashenwilds-config <<'END'
+set -euo pipefail
+curl -fsSL https://raw.githubusercontent.com/foxstudio-201/AshenWilds-Server/main/install.sh | bash -s -- "$@"
+END
+chmod 0755 /usr/local/sbin/ashenwilds-config
+runuser -u ashenwilds -- python3 - "$state/panel-data/launcher.json" "$game" "$panel" "$ip" <<'PY'
+import sys,json,tempfile,os
+from pathlib import Path
+path=Path(sys.argv[1])
+data=json.loads(path.read_text(encoding="utf-8"))
+data.update(game_host=sys.argv[2],panel_host=sys.argv[3],vps_ip=sys.argv[4])
+with tempfile.NamedTemporaryFile(dir=path.parent,mode="w",delete=False) as out:
+    json.dump(data,out)
+os.replace(out.name,path)
+PY
 systemctl enable --now ashenwilds
 printf 'Server  %s\nPanel   https://%s\nView your panel token with sudo cat /etc/ashenwilds/auth\n' "$game" "$panel"

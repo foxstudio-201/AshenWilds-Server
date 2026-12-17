@@ -8,15 +8,27 @@ Tải Launcher vào thư mục bạn có quyền ghi, mở ứng dụng rồi nh
 
 ## Linux x64
 
-Trên VPS Ubuntu 24.04 mới có systemd, trỏ hai tên miền về VPS và mở cổng TCP 80, 443 cho HTTPS. Thay hai tên miền ví dụ trong lệnh bên dưới theo thứ tự máy chủ, bảng quản trị. Lệnh này cài Nginx, yêu cầu chứng chỉ Let's Encrypt và bật dịch vụ `ashenwilds`. Chạy lệnh đồng nghĩa với việc đồng ý với [điều khoản Let's Encrypt](https://letsencrypt.org/repository/).
+Trên Ubuntu 24.04 x64 có systemd, trỏ hai tên miền về VPS. Tạo bản ghi A cho IPv4 hoặc AAAA cho IPv6 và mở TCP 80, 443. Trình cài hỏi lần lượt tên miền game, tên miền quản trị và địa chỉ VPS để đối chiếu với DNS. Có thể bỏ trống địa chỉ IP. Trình cài dùng Nginx, xin chứng chỉ HTTPS và bật dịch vụ `ashenwilds`. Chạy lệnh đồng nghĩa với việc đồng ý với [điều khoản Let's Encrypt](https://letsencrypt.org/repository/).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/foxstudio-201/AshenWilds-Server/main/install.sh | sudo bash -s -- play.example.org panel.example.org
+curl -fsSL https://raw.githubusercontent.com/foxstudio-201/AshenWilds-Server/main/install.sh | sudo bash
+```
+
+Nếu đã có hai tên miền, bạn có thể truyền thẳng cho trình cài. Thay các giá trị ví dụ bên dưới bằng thông tin của VPS.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/foxstudio-201/AshenWilds-Server/main/install.sh | sudo bash -s -- play.example.org panel.example.org 198.51.100.29
 ```
 
 Mở địa chỉ HTTPS của bảng quản trị. Dùng `sudo cat /etc/ashenwilds/auth` trên VPS để xem khóa, chỉ nhập phần sau dấu bằng vào ô **Panel access token**. Giữ khóa này riêng cho quản trị viên. Xem trạng thái bằng `systemctl status ashenwilds`. Dữ liệu được lưu trong `/var/lib/ashenwilds/panel-data`. Dừng dịch vụ trước khi sao lưu hoặc khôi phục thế giới.
 
-Trong game Windows đã cập nhật, nhập `playashenwild.lunarspace.site` để vào máy chủ chính thức. Tên miền này dùng WebSocket bảo mật trên cổng 443. Nếu tự host qua gateway ở tên miền khác, nhập `wss://play.example.org`. Máy chủ UDP trực tiếp dùng cổng mặc định 27186. Bản cài VPS giữ UDP và cổng quản trị trên loopback.
+Trong game Windows, nhập tên miền game, ví dụ `play.example.org`. Máy chủ đã cài qua trình cài dùng WebSocket bảo mật trên cổng 443. Nếu máy chủ chỉ mở UDP, nhập `udp://play.example.org` hoặc `udp://play.example.org:27186`. Địa chỉ IP và tên máy trong mạng nội bộ vẫn dùng UDP. Trên VPS, giữ cổng UDP và cổng quản trị nội bộ ở địa chỉ loopback.
+
+## Quản lý máy chủ
+
+- **Settings** lưu tên miền game, tên miền quản trị và địa chỉ VPS. **Network** hiện địa chỉ đang dùng và bản ghi cần tạo ở nhà cung cấp DNS. Khi đổi tên miền, đợi bản ghi mới có hiệu lực, dừng game trên panel rồi chạy các lệnh trong Network trên VPS để đổi chứng chỉ và cấu hình Nginx. Với bản cài cũ chưa có `/usr/local/sbin/ashenwilds-config`, dừng game, chạy `sudo systemctl stop ashenwilds` rồi dùng lại lệnh cài ở trên. Nếu phải khôi phục, chạy lại với hai tên miền cũ. Giữ các bản ghi DNS cũ đến khi xác nhận kết nối thành công.
+- **Performance** hiển thị tốc độ thực, thời gian xử lý lâu nhất, độ trễ khi bắt đầu nhịp, số nhịp quá hạn và ping của từng người chơi. Ở 20 Hz, thời gian dành cho một nhịp là 50 ms. Biểu đồ đánh dấu màu vàng khi máy chủ lỡ hạn.
+- **Access** cho phép quản lý danh sách được vào phòng, cấm và bỏ cấm, cấp hoặc thu hồi quyền quản trị. Kiểm tra tên người chơi trước khi xác nhận và xem kết quả trong Console.
 
 ## Cập nhật
 
