@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "version": "fa83087664d13444fa325ed7db7e2ed60248c235",
+  "windows": [
+    {
+      "source": "windows/AshenWildsServer.exe",
+      "path": "AshenWildsServer.exe",
+      "size": 4521984,
+      "sha256": "9e42a242a16cee8cba76af7bde8607a9a06bd660fd7dc78ccbe7f2da5ea236d6"
+    },
+    {
+      "source": "assets/worldgen/streams/win64/ashenstreams.dll",
+      "path": "assets/worldgen/streams/win64/ashenstreams.dll",
+      "size": 13172736,
+      "sha256": "bf468710375dfd15dcbcd0baeb3593e6fd950453f3f617c0b6f877831332f087"
+    }
+  ],
+  "linux": [
+    {
+      "source": "linux/AshenWildsServer",
+      "path": "AshenWildsServer",
+      "size": 6190880,
+      "sha256": "2ed386f3bd12ee7628c8d71dc100129ef8369fc10be03a350b4013df83eb54df"
+    },
+    {
+      "source": "assets/worldgen/streams/libashenstreams.so",
+      "path": "assets/worldgen/streams/libashenstreams.so",
+      "size": 13502568,
+      "sha256": "79cb0cb3ada434910c1fe4a01e66d05bb31883c49df7116a6080d83c13db6008"
+    }
+  ],
+  "shared": [
+    {
+      "source": "enet-LICENSE.txt",
+      "path": "enet-LICENSE.txt",
+      "size": 1060,
+      "sha256": "a29cd246638974da7c6edf423a0a69d4a6f7d759940b7cfa9a2bc3442ac3834c"
+    },
+    {
+      "source": "monocypher-LICENCE.md",
+      "path": "monocypher-LICENCE.md",
+      "size": 9256,
+      "sha256": "a5781770269d2516e52ba4863f790c10a16da4089a1e81823aee19ff1e9026b0"
+    },
+    {
+      "source": "assets/worldgen/26.3/amplified.json",
+      "path": "assets/worldgen/26.3/amplified.json",
+      "size": 65742,
+      "sha256": "4f780b6f14b34918f6df9aae98cd5c8eff57e93a6b43ecb7494749bd8b39673d"
+    },
+    {
+      "source": "assets/worldgen/26.3/json-LICENSE.txt",
+      "path": "assets/worldgen/26.3/json-LICENSE.txt",
+      "size": 1097,
+      "sha256": "6f48a03625699eea99e599744efea0bf9c9dd67a669e65554df1cd726b8a2477"
+    },
+    {
+      "source": "assets/worldgen/26.3/large_biomes.json",
+      "path": "assets/worldgen/26.3/large_biomes.json",
+      "size": 65925,
+      "sha256": "ea63981fde805b68ef1d10ecad28b567a10d58579292c0c7aef208ed75aa5039"
+    },
+    {
+      "source": "assets/worldgen/26.3/overworld.json",
+      "path": "assets/worldgen/26.3/overworld.json",
+      "size": 65767,
+      "sha256": "90e57c098959a87a327350d0ba935fb327b63d3f4f4546ea2ab84b20ee1c0ecf"
+    },
+    {
+      "source": "assets/worldgen/26.3/regions.json",
+      "path": "assets/worldgen/26.3/regions.json",
+      "size": 37496,
+      "sha256": "c58fb32d6cf0cfe6979de8fc6e2d1b9e881e45ff7e4b402476c49dace927e207"
+    },
+    {
+      "source": "assets/worldgen/26.3/surface.json",
+      "path": "assets/worldgen/26.3/surface.json",
+      "size": 740820,
+      "sha256": "989cb566b1d3ed97f9fc5cd4e64c7b45bce633823ae7a1b5ad7a7d0188ec61c7"
+    },
+    {
+      "source": "assets/worldgen/26.3/terrain-core-LICENSE.txt",
+      "path": "assets/worldgen/26.3/terrain-core-LICENSE.txt",
+      "size": 1086,
+      "sha256": "0919b1b5c3a6d0c7b32291ce7feff6880144a5cfa1926841958ed0e66572628c"
+    },
+    {
+      "source": "assets/worldgen/expedition.bin",
+      "path": "assets/worldgen/expedition.bin",
+      "size": 27642486,
+      "sha256": "9d642957706dc475aaefa201274e3b0a01e846411e0479fad5206389638c54d1"
+    },
+    {
+      "source": "assets/worldgen/extra_sites.bin",
+      "path": "assets/worldgen/extra_sites.bin",
+      "size": 39356,
+      "sha256": "7317be6ee33bd3918a572b67514c4003d26ad9de0db7f6a8d334e3c53cb04a2b"
+    },
+    {
+      "source": "assets/worldgen/groves.bin",
+      "path": "assets/worldgen/groves.bin",
+      "size": 297546,
+      "sha256": "1eb0ec7c53f960a870a7090676bca386459e543fe9f4676668636e10551bab62"
+    },
+    {
+      "source": "assets/worldgen/settlements.bin",
+      "path": "assets/worldgen/settlements.bin",
+      "size": 4969844,
+      "sha256": "296d4574fb47b1ad8561fbecdc5cde5e3b09f46a0c90da60f3fdcba5c7f9c401"
+    }
+  ],
+  "launchers": [
+    {
+      "source": "windows/ashenwilds-server-launcher.exe",
+      "path": "windows/ashenwilds-server-launcher.exe",
+      "size": 7089664,
+      "sha256": "4ebc42142b52d19d7b93cd84ce85780241b92b21796aabaa5c6908da347208da"
+    },
+    {
+      "source": "linux/ashenwilds-web-panel",
+      "path": "linux/ashenwilds-web-panel",
+      "size": 9820232,
+      "sha256": "a70ed03a173f161e1832942056594204565e2b4c77a1b65a150f56d3b5533754"
+    },
+    {
+      "source": "ui-LICENSE.txt",
+      "path": "ui-LICENSE.txt",
+      "size": 1066,
+      "sha256": "9ed2e1b9b7fd4c9c2e0edf1018826ecf4118934439d349d322a9139cb23c4e86"
+    }
+  ]
+}
