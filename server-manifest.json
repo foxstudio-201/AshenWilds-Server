@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "dc4e31982f43725f77fe803d4ded37d2b385b864",
+  "version": "5e19665f00cbba29e8be720e33533eada362b790",
   "resource_branch": "resources",
   "windows": [
     {
       "source": "windows/AshenWildsServer.exe",
       "path": "AshenWildsServer.exe",
       "size": 4556288,
-      "sha256": "6c8e1f9fe05d93180a68ef216c35cdf7c7506539c84ba508db77cd8d00a40b5a"
+      "sha256": "a99bd6a44e82387ceea618edfa06a75bdce8f968c4d121e164e7bdc6f5078e0e"
     },
     {
       "source": "assets/worldgen/streams/win64/ashenstreams.dll",
