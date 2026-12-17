@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "27fa8a5b73af5ab066c5c19026c19b70d293d97d",
+  "version": "cd38399af49b42202c36758988317627ae9da54f",
   "windows": [
     {
       "source": "windows/AshenWildsServer.exe",
@@ -113,14 +113,14 @@
     {
       "source": "windows/ashenwilds-server-launcher.exe",
       "path": "windows/ashenwilds-server-launcher.exe",
-      "size": 8111616,
-      "sha256": "2f1684caf28656550f9ec5e210aff30895e5ab9631272ae89df89d3482d63a41"
+      "size": 8154112,
+      "sha256": "a94a38fd17ca1185c12a27f2b2741f9877d46da9b8c17b3dc69bf77ed7e63db1"
     },
     {
       "source": "linux/ashenwilds-web-panel",
       "path": "linux/ashenwilds-web-panel",
-      "size": 10458464,
-      "sha256": "0b07c63e11c0b5c14de335cb705586d62e5109fa421e712dce6cc89880bda1d5"
+      "size": 10542816,
+      "sha256": "42a7361a60bd9c040a2edf971436e4dac4f34c6e9169a8ab9cc7079c3c284735"
     },
     {
       "source": "ui-LICENSE.txt",
