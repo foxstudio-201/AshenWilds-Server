@@ -103,6 +103,12 @@ server {
         if ($host != GAME_HOST) { return 404; }
         proxy_pass http://127.0.0.1:8788;
     }
+    location = /api/files/upload {
+        if ($host != PANEL_HOST) { return 404; }
+        client_max_body_size 64m;
+        proxy_request_buffering off;
+        proxy_pass http://127.0.0.1:8787;
+    }
     location / {
         if ($host != PANEL_HOST) { return 404; }
         proxy_pass http://127.0.0.1:8787;
