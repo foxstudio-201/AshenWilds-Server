@@ -20,7 +20,7 @@
       "source": "linux/AshenWildsServer",
       "path": "AshenWildsServer",
       "size": 6257936,
-      "sha256": "b3d3a4a3a329dc5737dc32d3ee92695c8e2b2943a74c1f9c41e9506f4411b259"
+      "sha256": "a9eb236740af47cdee11642392182a33fef1068517a14998ba1930d5153462fc"
     },
     {
       "source": "assets/worldgen/streams/libashenstreams.so",
