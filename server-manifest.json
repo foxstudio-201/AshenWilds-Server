@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "5db8fdbbe53b63d868e4893b421d45baf716ae48",
-  "resource_branch": "resources",
+  "version": "67b54f45311750022bd7eeeec714c02016e1c8a2",
+  "resource_branch": "f197876bf0739d94592e0d475b959921c2dfbc0d",
   "windows": [
     {
       "source": "windows/AshenWildsServer.exe",
       "path": "AshenWildsServer.exe",
-      "size": 4563968,
-      "sha256": "47e2ead917f57707e19f3fde86a686a3ee0333303539df500ee6740d5a9c0080"
+      "size": 6003712,
+      "sha256": "93796c45ead782370e0480b9f795389475640f300d95eb4edec330bd504e8587"
     },
     {
       "source": "assets/worldgen/streams/win64/ashenstreams.dll",
@@ -20,8 +20,8 @@
     {
       "source": "linux/AshenWildsServer",
       "path": "AshenWildsServer",
-      "size": 6291216,
-      "sha256": "32a64d54c5cb41c6e092a1b7d6f573cb12072c67e0316536981b365827beff5b"
+      "size": 8197480,
+      "sha256": "981ad6959f4c077d07e6e5d9cbabd86b58afaa8de77afbba97b7553a51b66b80"
     },
     {
       "source": "assets/worldgen/streams/libashenstreams.so",
@@ -98,10 +98,40 @@
       "sha256": "7317be6ee33bd3918a572b67514c4003d26ad9de0db7f6a8d334e3c53cb04a2b"
     },
     {
+      "source": "assets/worldgen/ezekiel_arena.awez",
+      "path": "assets/worldgen/ezekiel_arena.awez",
+      "size": 68036,
+      "sha256": "2ea5610fc3c7389aed4fedd359fd716f29c4182f571899c8408a4825641c26ea"
+    },
+    {
       "source": "assets/worldgen/groves.bin",
       "path": "assets/worldgen/groves.bin",
       "size": 297546,
       "sha256": "1eb0ec7c53f960a870a7090676bca386459e543fe9f4676668636e10551bab62"
+    },
+    {
+      "source": "assets/worldgen/kraken_normal_locators.awkl",
+      "path": "assets/worldgen/kraken_normal_locators.awkl",
+      "size": 227141,
+      "sha256": "122f4337744a61f56ab36c854b8f82ac6fe6227ac6e405d8de638cb003826f88"
+    },
+    {
+      "source": "assets/worldgen/kraken_slim_locators.awks",
+      "path": "assets/worldgen/kraken_slim_locators.awks",
+      "size": 15299,
+      "sha256": "020624ed2179b421d43d84b962125e432f8f80685240c392489cbff6f21c625e"
+    },
+    {
+      "source": "assets/worldgen/sandworm_locators.awsx",
+      "path": "assets/worldgen/sandworm_locators.awsx",
+      "size": 626205,
+      "sha256": "2ce5a9ad341c844ff0c2e4f26a6ffd8698b4f35ef13064ecb476525bbde08d54"
+    },
+    {
+      "source": "assets/worldgen/sea_depth_temple.awt",
+      "path": "assets/worldgen/sea_depth_temple.awt",
+      "size": 348356,
+      "sha256": "01403ff9676ae3c142c235f9db83c2fcbb9fbea3a10107c5be97446246b58d62"
     },
     {
       "source": "assets/worldgen/settlements.bin",
@@ -115,7 +145,7 @@
       "source": "windows/ashenwilds-server-launcher.exe",
       "path": "windows/ashenwilds-server-launcher.exe",
       "size": 8181248,
-      "sha256": "c5054907f63f0de50bd0f7dba358c25f4f80412de32a68c868ab96447528ea06"
+      "sha256": "3ea8a677e62764ce2fbd49db6d01c91a38304ea58c8a252a7e697d8acae041d6"
     },
     {
       "source": "linux/ashenwilds-web-panel",
