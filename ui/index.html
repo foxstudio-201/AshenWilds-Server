@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ashen Wilds Server</title>
+  <link rel="icon" type="image/png" href="/brand.png" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="ux">
+  <dialog id="login">
+    <form id="login-form">
+      <div class="login-brand"><img src="/brand.png" width="54" height="54" alt="">Ashen Wilds</div>
+      <h1>Server panel</h1>
+      <label class="field"><span>Panel access token</span><input id="login-key" type="password" autocomplete="current-password" required autofocus /></label>
+      <p id="login-error" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+  </dialog>
+  <div class="app-frame">
+    <header class="titlebar" id="custom-titlebar" data-drag-region>
+      <div class="tb-left" data-drag-region>
+        <img class="tb-logo" src="/brand.png" alt="" draggable="false">
+        <span class="tb-title" data-drag-region>Ashen Wilds</span>
+        <span class="tb-tag" id="platform-badge" data-drag-region>Server Launcher</span>
+      </div>
+      <div class="tb-center" data-drag-region>
+        <span class="tb-status" id="tb-status" data-status="stopped" data-drag-region>
+          <i class="tb-dot" aria-hidden="true"></i>
+          <b id="tb-status-text">Offline</b>
+          <span class="tb-sep" aria-hidden="true">·</span>
+          <span id="tb-endpoint">…</span>
+        </span>
+      </div>
+      <button type="button" id="logout" class="btn btn-ghost btn-sm" hidden>Sign out</button>
+      <div class="tb-controls" id="win-controls">
+        <button type="button" class="tb-btn" id="win-min" aria-label="Minimize">
+          <svg viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="tb-btn" id="win-max" aria-label="Maximize">
+          <svg viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <button type="button" class="tb-btn tb-close" id="win-close" aria-label="Close">
+          <svg viewBox="0 0 12 12"><path d="M2.6 2.6l6.8 6.8M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="status-card" id="status-card" data-status="stopped">
+          <div class="status-top">
+            <span class="status-dot" aria-hidden="true"></span>
+            <strong id="status-label">Offline</strong>
+            <span class="status-uptime" id="uptime-label">00:00:00</span>
+          </div>
+          <div class="status-meta" id="endpoint-label">…</div>
+          <div class="power-row">
+            <button type="button" class="btn btn-primary" id="btn-start">Start</button>
+            <button type="button" class="btn btn-ghost" id="btn-restart" disabled>Restart</button>
+            <button type="button" class="btn btn-danger" id="btn-stop" disabled>Stop</button>
+          </div>
+        </div>
+
+        <nav class="nav-wrap" aria-label="Primary navigation">
+          <div class="u039-tabs" role="tablist" id="nav-tabs">
+            <div class="u039-pill" id="nav-pill" aria-hidden="true"></div>
+            <button type="button" class="u039-tab" role="tab" aria-selected="true" data-view="overview">
+              <svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.6" fill="currentColor" opacity=".88"/><rect x="11" y="3" width="6" height="6" rx="1.6" fill="currentColor" opacity=".5"/><rect x="3" y="11" width="6" height="6" rx="1.6" fill="currentColor" opacity=".5"/><rect x="11" y="11" width="6" height="6" rx="1.6" fill="currentColor" opacity=".88"/></svg>
+              <span>Overview</span>
+            </button>
+            <button type="button" class="u039-tab" role="tab" aria-selected="false" data-view="performance">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h4l3-7 3 14 2-7h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span>Performance</span>
+            </button>
+            <button type="button" class="u039-tab" role="tab" aria-selected="false" data-view="console">
+              <svg viewBox="0 0 20 20"><path d="M4 6l4 4-4 4M10 14h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Console &amp; Chat</span>
+            </button>
+            <button type="button" class="u039-tab" role="tab" aria-selected="false" data-view="players">
+              <svg viewBox="0 0 20 20"><circle cx="10" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 16.5c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Players</span>
+              <em class="nav-count" id="nav-player-count">0</em>
+            </button>
+            <button type="button" class="u039-tab" role="tab" aria-selected="false" data-view="access">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 3v5q-1 5-7 8-6-3-7-8V5z M7 10l2 2 4-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span>Access</span>
+            </button>
+            <button type="button" class="u039-tab" role="tab" aria-selected="false" data-view="files">
+              <svg viewBox="0 0 20 20"><path d="M2 6V4.5A1.5 1.5 0 0 1 3.5 3h4L10 5.5h6.5A1.5 1.5 0 0 1 18 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 2 15zM2 8h16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Files</span>
+            </button>
+            <button type="button" class="u039-tab" role="tab" aria-selected="false" data-view="network">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h6v5H7z M2 13h6v5H2z M12 13h6v5h-6z M10 8v3 M5 13v-2h10v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span>Network</span>
+            </button>
+            <button type="button" class="u039-tab" role="tab" aria-selected="false" data-view="updates">
+              <svg viewBox="0 0 20 20"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Updates</span>
+            </button>
+            <button type="button" class="u039-tab" role="tab" aria-selected="false" data-view="settings">
+              <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>Settings</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="theme-row">
+            <span class="theme-caption">Appearance</span>
+            <div class="u447-compact">
+              <button type="button" class="u447-b" id="theme-toggle" role="switch" aria-checked="true" aria-label="Toggle dark mode">
+                <span class="u447-sky"></span>
+                <span class="u447-ngt"></span>
+                <svg class="u447-sr" viewBox="0 0 90 58" aria-hidden="true"><path d="M14 9Q14 14 19 14Q14 14 14 19Q14 14 9 14Q14 14 14 9Z"/><path d="M42 6Q42 10 46 10Q42 10 42 14Q42 10 38 10Q42 10 42 6Z"/><path d="M28 31Q28 35 32 35Q28 35 28 39Q28 35 24 35Q28 35 28 31Z"/><path d="M60 23Q60 26 63 26Q60 26 60 29Q60 26 57 26Q60 26 60 23Z"/><circle cx="7" cy="31" r="1.3"/><circle cx="50" cy="42" r="1.1"/><circle cx="68" cy="10" r="1.3"/></svg>
+                <span class="u447-halo"><i></i><i></i><i></i></span>
+                <svg class="u447-cl" viewBox="0 0 136 68" aria-hidden="true"><g fill="#CFE7FF"><circle cx="34" cy="46" r="18"/><circle cx="58" cy="36" r="20"/><circle cx="86" cy="40" r="18"/><circle cx="110" cy="28" r="21"/></g><g fill="#FFFFFF"><circle cx="22" cy="60" r="16"/><circle cx="46" cy="52" r="18"/><circle cx="74" cy="56" r="18"/><circle cx="98" cy="46" r="19"/></g></svg>
+                <span class="u447-th"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="22" cy="24" r="6.5"/><circle cx="40" cy="38" r="8"/><circle cx="39" cy="18" r="3.6"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <div class="ws-indicator" id="ws-indicator">
+            <span class="ws-dot"></span>
+            <span id="ws-label">Connecting…</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h2 id="view-title">Overview &amp; Telemetry</h2>
+            <p id="view-subtitle">Real-time process metrics, server tick rate, and quick controls</p>
+          </div>
+          <div class="topbar-right">
+            <span class="pill-chip" id="binary-chip">Binary: Checking...</span>
+          </div>
+        </header>
+
+        <section class="view active" id="view-overview">
+          <div class="overview-grid">
+            <div class="u098" id="live-metric-card">
+              <div class="u098-h">
+                <span class="u098-live" aria-hidden="true"></span>
+                <span class="u098-tt" id="m098-title">Server Tick Rate (TPS)</span>
+                <button class="u098-pp" id="m098-pause" type="button" aria-pressed="false" aria-label="Pause live updates">
+                  <svg viewBox="0 0 14 14"><rect x="3" y="2.5" width="3" height="9" rx="1"/><rect x="8" y="2.5" width="3" height="9" rx="1"/></svg>
+                </button>
+              </div>
+              <div class="u098-num" id="m098-num" role="img" aria-label="Current metric value"></div>
+              <div class="u098-dl">
+                <span class="u098-bd" id="m098-badge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5L9 7.5H1z"/></svg><b id="m098-delta">20 Hz target</b></span>
+                <span id="m098-hint">Live</span>
+              </div>
+              <div class="u098-sp" aria-hidden="true">
+                <svg viewBox="0 0 380 128" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="u098-grad" class="u098-gd" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-opacity=".28"/>
+                      <stop offset="1" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <g class="u098-g">
+                    <path class="u098-ar" id="m098-area" fill="url(#u098-grad)"/>
+                    <path class="u098-ln" id="m098-line"/>
+                    <circle class="u098-hd" id="m098-dot" r="5" cx="0" cy="120"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="u098-tabs" role="group" aria-label="Telemetry metrics">
+                <button type="button" class="u098-tb" data-metric="tps" aria-pressed="true">
+                  <small>TPS</small>
+                  <b id="tab-tps-val">0.0</b>
+                  <em id="tab-tps-sub">20 Hz</em>
+                </button>
+                <button type="button" class="u098-tb" data-metric="cpu" aria-pressed="false">
+                  <small>CPU</small>
+                  <b id="tab-cpu-val">0.0%</b>
+                  <em id="tab-cpu-sub">Process</em>
+                </button>
+                <button type="button" class="u098-tb" data-metric="ram" aria-pressed="false">
+                  <small>Memory</small>
+                  <b id="tab-ram-val">0 MB</b>
+                  <em id="tab-ram-sub">Host RAM</em>
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-stack">
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span class="kpi-label">Tick Time (MSPT)</span>
+                  <strong class="kpi-value" id="kpi-mspt">0.0 ms</strong>
+                  <span class="kpi-sub" id="tick-budget">50.0 ms available per tick</span>
+                </article>
+                <article class="kpi-card">
+                  <span class="kpi-label">Players Online</span>
+                  <strong class="kpi-value" id="kpi-players">0 / 20</strong>
+                  <span class="kpi-sub">Connected players</span>
+                </article>
+                <article class="kpi-card">
+                  <span class="kpi-label">Loaded Chunks</span>
+                  <strong class="kpi-value" id="kpi-chunks">0</strong>
+                  <span class="kpi-sub" id="kpi-entities">0 active entities</span>
+                </article>
+                <article class="kpi-card">
+                  <span class="kpi-label">Network I/O</span>
+                  <strong class="kpi-value" id="kpi-net">0.0 kb/s</strong>
+                  <span class="kpi-sub" id="kpi-net-sub">RX 0.0 / TX 0.0 kb/s</span>
+                </article>
+              </div>
+
+              <div class="panel-card mini-console-card">
+                <div class="panel-head">
+                  <h3>Recent Server Output</h3>
+                  <button type="button" class="link-btn" data-jump="console">Open console</button>
+                </div>
+                <div class="mini-terminal" id="mini-console" role="log"></div>
+                <form class="quick-chat-bar" id="quick-chat-form">
+                  <input type="text" id="quick-chat-input" placeholder="Broadcast server chat to all players..." autocomplete="off" />
+                  <button type="submit" class="btn btn-primary btn-sm">Send Chat</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-console">
+          <div class="panel-card console-shell u166">
+            <div class="console-toolbar">
+              <div class="console-title-group">
+                <small>Session log</small>
+                <span class="log-count" id="console-status">Showing 0 lines</span>
+              </div>
+              <div class="console-filters">
+                <input type="search" id="log-search" class="search-input" placeholder="Filter logs..." />
+                <button type="button" class="filter" id="filter-errors" aria-pressed="false">Warnings &amp; errors</button>
+                <button type="button" class="filter" id="filter-chat" aria-pressed="false">Chat only</button>
+                <button type="button" class="filter" id="btn-clear-logs">Clear</button>
+              </div>
+            </div>
+
+            <div class="terminal console-viewport" id="console-viewport" role="log" aria-label="Live server console"></div>
+
+            <div class="console-input-area">
+              <div class="quick-cmd-row">
+                <button type="button" class="cmd-chip" data-cmd="list">list</button>
+                <button type="button" class="cmd-chip" data-cmd="save">save</button>
+                <button type="button" class="cmd-chip" data-cmd="status">status</button>
+                <button type="button" class="cmd-chip" data-cmd="help">help</button>
+                <button type="button" class="cmd-chip danger" data-cmd="stop">stop</button>
+              </div>
+              <form class="console-form" id="console-form">
+                <div class="u031-select u031-compact u031-up" id="console-mode-select" data-value="command">
+                  <button class="u031-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="u031-flag" style="--c:linear-gradient(140deg,#7B61FF,#3D8BFF)" aria-hidden="true">CMD</span>
+                    <span class="u031-v"><b>Command</b></span>
+                    <svg class="u031-car" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg>
+                  </button>
+                  <ul class="u031-list" role="listbox" tabindex="-1" aria-label="Console input mode">
+                    <li class="u031-hl" role="presentation" aria-hidden="true"></li>
+                  </ul>
+                </div>
+                <input type="text" id="console-input" placeholder="Enter server command (e.g. save, kick Alex, say Hello)..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary">Send</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-players">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Connected Players</h3>
+                <p class="panel-desc">Players in this world</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-players">Request List</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Player</th>
+                    <th>Ping</th>
+                    <th>Position (X, Y, Z)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="players-tbody">
+                  <tr class="empty-row"><td colspan="5">No players connected yet. Start the server and join via UDP.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-files">
+          <div class="panel-card file-box">
+            <div class="file-nav">
+              <div id="areas" role="group" aria-label="Server folders">
+                <button class="btn" data-area="worlds" aria-pressed="true">Worlds</button>
+                <button class="btn" data-area="mods" aria-pressed="false">Mods</button>
+                <button class="btn" data-area="backups" aria-pressed="false">Backups</button>
+              </div>
+              <div class="file-actions">
+                <button class="btn btn-ghost" type="button" id="file-reload">Refresh</button>
+                <button class="btn btn-primary" type="button" id="new-folder">+ New folder</button>
+              </div>
+            </div>
+            <div class="crumbs" id="crumbs" aria-label="Current folder"></div>
+            <div id="file-help" role="status"></div>
+            <div class="ux u032" id="file-drop">
+  <button class="u032-zone" type="button">
+    <svg class="u032-dash" aria-hidden="true"><rect width="100%" height="100%" rx="25"/></svg>
+    <span class="u032-orb" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M8.5 20.5H7a5 5 0 0 1-.6-10 7 7 0 0 1 13.4-1.6A5.5 5.5 0 0 1 21 20.5h-1.5M14 13v10M10.5 16.5L14 13l3.5 3.5"/></svg></span>
+    <b>Drop files here or <em>browse</em></b>
+    <small>Select one or more files · 64 MiB each</small>
+  </button>
+  <input class="u032-file" type="file" multiple tabindex="-1" aria-hidden="true">
+  <ul class="u032-list" aria-live="polite"></ul>
+</div>
+            <div class="file-row file-heading"><span>Name</span><span>Modified</span><span>Size</span><span>Actions</span></div>
+            <div id="file-list"></div>
+            <details class="file-details"><summary>Upload limits and supported files</summary>Up to 64 MiB per file. Supported formats include WORLD, ZIP, JSON, TOML, TXT, PNG, GLB, OGG, WAV, PACK, DAT, BIN, CSV, YAML and YML. Existing files are kept. Choose a different name to upload a second copy.</details>
+          </div>
+          <dialog id="file-action">
+            <form id="file-action-form">
+              <h3 id="file-question"></h3>
+              <p id="file-target"></p>
+              <label class="field" id="folder-label">Folder name<input id="folder-name" type="text" maxlength="120" required></label>
+              <div class="file-actions"><button type="button" id="file-cancel" class="btn btn-ghost">Cancel</button><button type="submit" class="btn" id="file-confirm"></button></div>
+            </form>
+          </dialog>
+        </section>
+
+        <section class="view" id="view-updates">
+          <div class="update-grid">
+            <div class="ux u080 is-paused" id="sync-widget">
+  <div class="u080-sys" aria-hidden="true">
+    <div class="u080-o" style="--d:210px;--t:-18deg"></div>
+    <div class="u080-o" style="--d:150px;--t:24deg"></div>
+    <div class="u080-o" style="--d:100px;--t:-58deg"></div>
+    <span class="u080-wave"></span>
+    <span class="u080-core"><svg viewBox="0 0 34 34"><path d="M9 17.5l5.5 5.5L25.5 12"/></svg></span>
+  </div>
+  <div class="u080-msg" role="status" aria-live="polite"><div class="u080-t"><b>Server files</b></div><p class="u080-sub">Check for missing or changed files</p></div>
+  <button class="u080-b" id="btn-sync" type="button">Sync now</button>
+</div>
+            <div class="panel-card update-panel">
+              <h3>Server updates</h3>
+              <p>Check which files have changed. Sync downloads only the files you need and verifies each one before installing it.</p>
+              <dl class="meta-list">
+                <div><dt>Server files</dt><dd id="update-ready">Checking…</dd></div>
+                <div><dt>Sync before start</dt><dd id="update-auto"></dd></div>
+                <div><dt>App updates</dt><dd id="app-auto"></dd></div>
+              </dl>
+              <p id="sync-live" aria-live="polite"></p>
+              <button type="button" class="btn btn-ghost" id="btn-check">Check for updates</button>
+              <p id="sync-help" class="info-note">Your worlds, mods and backups stay in place.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-performance">
+          <div class="timing-grid">
+            <article class="panel-card"><span>Tick rate</span><strong id="diag-rate">—</strong><small id="diag-target">Waiting for data</small></article>
+            <article class="panel-card"><span>Slowest tick</span><strong id="diag-peak">—</strong><small id="diag-mean">Processing time</small></article>
+            <article class="panel-card"><span>Peak start delay</span><strong id="diag-late">—</strong><small>Behind schedule</small></article>
+            <article class="panel-card"><span>Overruns</span><strong id="diag-over">—</strong><small>Ticks past their deadline</small></article>
+          </div>
+          <div class="panel-card">
+            <div class="panel-head"><h3>Peak processing time</h3><span id="diag-budget"></span></div>
+            <div id="timing-plot" role="img" aria-label="Slowest tick in each recent sample"></div>
+            <div class="plot-legend"><span>Up to 90 samples</span><span>Now</span></div>
+            <p class="panel-desc" id="diag-note"></p>
+          </div>
+          <div class="panel-card">
+            <div class="panel-head"><h3>Player latency</h3><button type="button" class="link-btn" data-jump="players">View players</button></div>
+            <div id="diag-peers"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-access">
+          <div class="panel-card">
+            <div class="panel-head"><h3>Player permissions</h3><button type="button" class="link-btn" id="list-access">Show whitelist in console</button></div>
+            <form id="access-form" class="access-form">
+              <label class="field"><span>Player name</span><input id="access-player" list="active-players" required maxlength="48" autocomplete="off" placeholder="Choose a player or enter a name" /></label>
+              <datalist id="active-players"></datalist>
+              <label class="field"><span>Action</span>
+                <select id="access-action">
+                  <option value="whitelist add">Add to whitelist</option>
+                  <option value="whitelist remove">Remove from whitelist</option>
+                  <option value="op">Grant operator rights</option>
+                  <option value="deop">Remove operator rights</option>
+                  <option value="pardon">Lift ban</option>
+                  <option value="ban">Ban player</option>
+                  <option value="kick">Disconnect player</option>
+                </select>
+              </label>
+              <button class="btn btn-primary" type="submit">Review</button>
+            </form>
+            <dialog id="access-review"><h3>Confirm permission change</h3><p id="access-summary"></p>
+              <div class="action-group"><button class="btn btn-ghost" id="access-cancel">Cancel</button><button class="btn btn-primary" id="access-confirm">Apply</button></div>
+            </dialog>
+          </div>
+          <div class="panel-card">
+            <div class="panel-head"><h3>Admission rules</h3><button class="link-btn" data-jump="settings">Edit settings</button></div>
+            <p id="admission" class="panel-desc"></p>
+            <p class="panel-desc">The player must be online to receive operator rights. Removing someone from an active whitelist also disconnects them.</p>
+          </div>
+        </section>
+
+        <section class="view" id="view-network">
+          <div class="panel-card">
+            <div class="panel-head"><h3>Connection details</h3><button class="link-btn" data-jump="settings">Edit addresses</button></div>
+            <div class="address-list">
+              <div><span>Game</span><code id="game-address"></code><button class="btn btn-ghost btn-sm" data-copy="game-address">Copy address</button></div>
+              <div><span>Panel</span><code id="panel-address"></code><button class="btn btn-ghost btn-sm" data-copy="panel-address">Copy URL</button></div>
+            </div>
+            <p id="network-route" class="panel-desc"></p>
+          </div>
+          <div class="panel-card">
+            <div class="panel-head"><h3>Domain setup</h3><span id="domain-status"></span></div>
+            <div class="address-list" id="dns-records"></div>
+            <p class="panel-desc" id="dns-help"></p>
+            <div id="apply-box" hidden>
+              <p class="panel-desc">After DNS resolves, stop the game here. On the VPS, stop the panel service and apply the saved addresses. The installer updates HTTPS and starts both services.</p>
+              <pre id="apply-command"></pre><button class="btn btn-ghost btn-sm" data-copy="apply-command">Copy commands</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <form class="panel-card settings-form" id="settings-form">
+            <div class="panel-head">
+              <div>
+                <h3>Server &amp; Launcher Configuration</h3>
+                <p class="panel-desc">Saved to launcher.json and used by both Windows Launcher and Linux Web Panel</p>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Game domain</span>
+                <input name="game_host" maxlength="253" placeholder="play.example.org" spellcheck="false" />
+              </label>
+              <label class="field">
+                <span>Panel domain</span>
+                <input name="panel_host" maxlength="253" placeholder="panel.example.org" spellcheck="false" />
+              </label>
+              <label class="field">
+                <span>VPS address for DNS</span>
+                <input name="vps_ip" maxlength="45" placeholder="IPv4 or IPv6 (optional)" spellcheck="false" />
+              </label>
+              <div class="address-help">Save these addresses, then open Network to review DNS and HTTPS setup. <button type="button" class="link-btn" data-jump="network">Open Network</button></div>
+              <label class="field">
+                <span>Server Name</span>
+                <input type="text" name="server_name" />
+              </label>
+              <label class="field">
+                <span>Bind Address</span>
+                <input type="text" name="bind_address" placeholder="0.0.0.0" />
+              </label>
+              <label class="field">
+                <span>UDP Port</span>
+                <input type="number" name="port" min="1" max="65535" />
+              </label>
+              <label class="field">
+                <span>World File Path</span>
+                <input type="text" name="world_file" placeholder="worlds/server.world" />
+              </label>
+              <label class="field">
+                <span>World Name</span>
+                <input type="text" name="world_name" maxlength="96" placeholder="Ashen Wilds World" />
+              </label>
+              <label class="field">
+                <span>World Seed</span>
+                <input type="text" name="world_seed" maxlength="24" placeholder="Blank for a random seed" />
+              </label>
+              <label class="field">
+                <span>Max Players</span>
+                <input type="number" name="max_players" min="1" max="64" />
+              </label>
+              <div class="field">
+                <span>View distance (chunks)</span><input type="number" name="view_distance" min="7" max="1024" required />
+              </div>
+              <label class="field"><span>Ticks per second</span><input type="number" name="tick_rate" min="20" max="60" required /></label>
+              <label class="field"><span>Autosave interval (seconds)</span><input type="number" name="autosave" min="1" max="86400" required /></label>
+              <label class="field"><span>Room password (optional)</span><input type="password" name="password" maxlength="128" autocomplete="off" /></label>
+              <label class="field"><span>Whitelist only</span><input type="checkbox" name="whitelist" /></label>
+              <div class="field">
+                <span>Game Mode</span>
+                <div class="u031-select" id="game-mode-select" data-value="creative">
+                  <button class="u031-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="u031-flag" style="--c:linear-gradient(140deg,#7B61FF,#3D8BFF)" aria-hidden="true">CR</span>
+                    <span class="u031-v"><b>Creative</b><small>Unlimited blocks &amp; flight</small></span>
+                    <svg class="u031-car" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg>
+                  </button>
+                  <ul class="u031-list" role="listbox" tabindex="-1" aria-label="Game Mode">
+                    <li class="u031-hl" role="presentation" aria-hidden="true"></li>
+                  </ul>
+                </div>
+                <input type="hidden" name="game_mode" value="creative" />
+              </div>
+              <label class="field">
+                <span>Install Directory</span>
+                <input type="text" name="install_dir" placeholder="server-runtime" />
+              </label>
+              <label class="field">
+                <span>Custom Binary Override (optional)</span>
+                <input type="text" name="custom_binary" placeholder="Leave empty to use synced binary" />
+              </label>
+              <label class="field">
+                <span>Extra Launch Arguments</span>
+                <input type="text" name="extra_args" placeholder="--seconds 0" />
+              </label>
+            </div>
+
+            <div class="toggle-list">
+              <div class="u013-row" id="sw-app-updates">
+                <div class="u013-copy">
+                  <strong>Update this app automatically</strong>
+                  <span>Check at launch and every 10 minutes. Windows applies a downloaded update on the next launch. The Linux service waits for an empty server.</span>
+                </div>
+                <button class="u013-sw" type="button" role="switch" aria-checked="false" aria-label="Update this app automatically">
+                  <span class="u013-knob" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+                  </span>
+                </button>
+                <input type="hidden" name="auto_update_app" value="false" />
+              </div>
+
+              <div class="u013-row" id="sw-auto-sync">
+                <div class="u013-copy">
+                  <strong>Update before starting</strong>
+                  <span>Check server files on Start and Restart. A custom binary skips this check.</span>
+                </div>
+                <button class="u013-sw" type="button" role="switch" aria-checked="false" aria-label="Update before starting">
+                  <span class="u013-knob" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+                  </span>
+                </button>
+                <input type="hidden" name="auto_sync" value="false" />
+              </div>
+
+              <div class="u013-row" id="sw-auto-restart">
+                <div class="u013-copy">
+                  <strong>Auto-restart on crash</strong>
+                  <span>Automatically relaunch AshenWildsServer after 3 seconds if it exits unexpectedly</span>
+                </div>
+                <button class="u013-sw" type="button" role="switch" aria-checked="false" aria-label="Auto-restart on crash">
+                  <span class="u013-knob" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+                  </span>
+                </button>
+                <input type="hidden" name="auto_restart" value="false" />
+              </div>
+
+              <div class="u013-row" id="sw-json-telemetry">
+                <div class="u013-copy">
+                  <strong>Pass --json-telemetry flag</strong>
+                  <span>Update tick rate, frame time, loaded chunks and players each second</span>
+                </div>
+                <button class="u013-sw" type="button" role="switch" aria-checked="false" aria-label="Pass --json-telemetry flag">
+                  <span class="u013-knob" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+                  </span>
+                </button>
+                <input type="hidden" name="json_telemetry_flag" value="false" />
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="u435-host" aria-label="Notifications">
+    <section class="u435-rg" id="toast-stack" aria-live="polite"></section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

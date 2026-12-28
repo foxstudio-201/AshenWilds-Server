@@ -54,7 +54,8 @@ cleanup(){
     rmdir "$tmp"
 }
 trap cleanup EXIT
-python3 - "$tmp/panel" <<'PY'
+if [[ ! -x "$app" ]]; then
+    python3 - "$tmp/panel" <<'PY'
 import sys, hashlib, json, urllib.request, re
 repo="foxstudio-201/AshenWilds-Server"
 def fetch(url,limit):
@@ -62,11 +63,8 @@ def fetch(url,limit):
         data=r.read(limit+1)
         if len(data)>limit: raise ValueError("Oversized file")
         return data
-advertisement=fetch("https://github.com/"+repo+".git/info/refs?service=git-upload-pack",4194304).decode("ascii","ignore")
-needle=" refs/heads/main"
-end=advertisement.find(needle)
-rev=advertisement[end-40:end] if end>=40 else ""
-if not re.fullmatch("[a-f0-9]{40}",rev): raise ValueError("Invalid distribution commit")
+rev=json.loads(fetch("https://api.github.com/repos/"+repo+"/commits/main",2000000))["sha"]
+if not re.fullmatch("[a-f0-9]{40}",rev): raise ValueError("Invalid commit")
 base="https://raw.githubusercontent.com/"+repo+"/"+rev+"/"
 manifest=json.loads(fetch(base+"server-manifest.json",1048576))
 name="linux/ashenwilds-web-panel"
@@ -75,11 +73,14 @@ data=fetch(base+name,104857600)
 if manifest["schema"]!=1 or len(data)!=app["size"] or hashlib.sha256(data).hexdigest()!=app["sha256"] or not data.startswith(b"\x7fELF"): raise ValueError("Invalid panel download")
 open(sys.argv[1],"wb").write(data)
 PY
+fi
 if ! id -u ashenwilds >/dev/null 2>&1; then
     useradd --system --home-dir "$state" --shell /usr/sbin/nologin ashenwilds
 fi
 install -d -m 0750 -o ashenwilds -g ashenwilds "$state" "$state/bin" "$state/panel-data"
-install -m 0750 -o ashenwilds -g ashenwilds "$tmp/panel" "$app"
+if [[ ! -x "$app" ]]; then
+    install -m 0750 -o ashenwilds -g ashenwilds "$tmp/panel" "$app"
+fi
 runuser -u ashenwilds -- "$app" --version
 install -d -m 0700 /etc/ashenwilds
 if [[ ! -s /etc/ashenwilds/auth ]]; then

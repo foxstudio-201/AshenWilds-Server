@@ -1,0 +1,14 @@
+[package]
+name = "web-panel"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "ashenwilds-web-panel"
+path = "src/main.rs"
+
+[dependencies]
+core-agent = { path = "../crates/core-agent" }
+tokio.workspace = true
+clap.workspace = true
+anyhow.workspace = true
